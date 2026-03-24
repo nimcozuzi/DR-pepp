@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-burgundy: #2D0A0A;
+  --color-burgundy-light: #4A0E0E;
+  --color-cream: #F5F5F0;
+  --color-gold: #D4AF37;
+  --color-electric-red: #FF0000;
+  
+  --font-display: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-burgundy text-cream font-body antialiased selection:bg-electric-red selection:text-white;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-bold tracking-tighter;
+  }
+}
+
+.cinematic-gradient {
+  background: radial-gradient(circle at center, var(--color-burgundy-light) 0%, var(--color-burgundy) 100%);
+}
+
+.glass-card {
+  @apply bg-white/5 backdrop-blur-md border border-white/10;
+}
+
+.grainy-texture {
+  position: relative;
+}
+
+.grainy-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  z-index: 10;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-burgundy;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-burgundy-light rounded-full border-2 border-burgundy;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gold;
+}
